@@ -41,6 +41,7 @@ function navigate(dt,W,H,time){
  if(Math.abs(velocity[0])>8)facing=Math.sign(velocity[0])
  let x=clamp(hero[0]+velocity[0]*dt/W,.07,.93),y=clamp(hero[1]+velocity[1]*dt/H,.63,.957)
  const speed=Math.hypot(velocity[0],velocity[1]),progress=Math.hypot((x-hero[0])*W,(y-hero[1])*H)
+ if(progress>.08&&speed>18)Sound.fx("foot")
  hero=[x,y]
  let radius=clamp(W*.054,42,75)
  for(let i=0;i<4;i++){

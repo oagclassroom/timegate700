@@ -59,7 +59,7 @@ function ready(j,code){
  pop('<div class="center">'+pic(ids[j])+'<h2>'+missions[j][1]+'</h2><em>'+(mode==='duel'?'ผู้เล่น '+turn+' • ส่งเครื่องให้ผู้เล่นคนนี้':mode==='daily'?'ภารกิจวันนี้ '+(dailyIndex+1)+'/3 • '+total+' แต้ม':'ฝึกทำสถิติ')+'</em><p>'+info[j]+'</p>'+box('เริ่มที่ 1,000 แต้ม • ผิด −80 • ขอใบ้ −50<br>โบนัสความเร็วสูงสุด 300 แต้ม ลดลงวินาทีละ 3 แต้ม เล่นต่อได้แม้โบนัสหมด'+(j===8?'<br>เกิน 8 ก้าว หักก้าวละ 10 แต้ม':''))+flex(btn('menu','กลับ')+go('begin','พร้อมแล้ว ▶'))+'</div>','ready')
 }
 function start(j,code){
- token++;seed=code>>>0
+ if(j!==2)Sound.fx('gate');token++;seed=code>>>0
  x={j,code,errors:0,hint:false,step:0,sel:[],msg:'',count:[0,0,0],size:1,started:performance.now(),route:[20],pair:-1,phase:0}
  const q=x
  if(j===0){q.stock=shuffle([...Array(4+rand(5)).fill(26),...Array(3+rand(4)).fill(27),25,25]);q.answer=[26,27].map(k=>q.stock.filter(v=>v===k).length)}
@@ -83,7 +83,7 @@ function melody(){
  let key=++token
  x.busy=true;x.sel=[];x.msg='ดูแสงแล้วจำลำดับ';render()
  let seq=x.seq[x.step]
- seq.forEach((v,i)=>setTimeout(()=>{if(key!==token||!D.open)return;let el=D.querySelector('[data-a="arc:v'+v+'"]');if(!el)return;el.classList.add('lit');note([7,12,16][v],.42,.095);D.querySelector('.feed').textContent='กระดิ่ง '+(v+1);setTimeout(()=>el.classList.remove('lit'),440)},620*i+420))
+ seq.forEach((v,i)=>setTimeout(()=>{if(key!==token||!D.open)return;let el=D.querySelector('[data-a="arc:v'+v+'"]');if(!el)return;el.classList.add('lit');Sound.fx('bell',[7,12,16][v]);D.querySelector('.feed').textContent='กระดิ่ง '+(v+1);setTimeout(()=>el.classList.remove('lit'),440)},620*i+420))
  setTimeout(()=>{if(key!==token||!D.open)return;x.busy=false;x.msg='ถึงตาคุณแล้ว';render()},seq.length*620+420)
 }
 const tips=[
@@ -128,8 +128,8 @@ function vista(){
  for(let i=-2;i<=2;i++){let id=i===0?ids[j]:[[26,27],[35,46],[31,32],[36,48],[33,34],[45,48],[26,35],[46,47],[25,41],[43,23],[47,48],[48,25],[48,43],[44,42],[29,30]][j][i<0?0:1]
  let sz=i===0?58:32;c.drawImage(Gems.tile(id),200+i*47-sz/2,65-sz,sz,sz)}
 }
-function fail(msg){x.errors++;x.msg=msg;note(-6);let f=D.querySelector('.feed');if(f){f.textContent=msg;f.scrollIntoView({block:'nearest'})}}
-function success(msg){x.msg=msg;note(14);render()}
+function fail(msg){x.errors++;x.msg=msg;Sound.fx('bad');let f=D.querySelector('.feed');if(f){f.textContent=msg;f.scrollIntoView({block:'nearest'})}}
+function success(msg){x.msg=msg;if(x.j!==8&&x.j!==6&&!(x.j===3&&x.pair>=0))Sound.fx('good');else if(x.j===8&&msg)Sound.fx('coin');render()}
 function scoreNow(){
  let elapsed=(performance.now()-x.started)/1000,extra=x.j===8?Math.max(0,x.route.length-9)*10:0
  let points=Math.max(0,1000-x.errors*80-(x.hint?50:0)-extra+Math.max(0,300-Math.floor(elapsed*3)))
@@ -159,7 +159,7 @@ function play(i){
  let q=x,{j,sel,step}=q
  if(j===0){if(sel.includes(i))sel.splice(sel.indexOf(i),1);else sel.push(i);return render()}
  if(j===1){if(i!==q.deck[step][1])return fail(['จังกอบเก็บที่ด่าน','อากรเกิดจากอาชีพ','ส่วยส่งแทนแรงงาน'][i]+' ลองเลือกใหม่');if(++q.step===q.deck.length)return win();return success('ถูกต้อง • '+q.deck[step][0]+' คือ'+['จังกอบ','อากร','ส่วย'][i])}
- if(j===2){if(q.busy)return;note([7,12,16][i],.38,.1);if(i!==q.seq[step][sel.length]){q.sel=[];q.errors++;q.msg='เริ่มลำดับนี้ใหม่ หรือแตะฟังอีกครั้ง';return render()}sel.push(i);if(sel.length===q.seq[step].length){if(++q.step===2)return win();return melody()}return render()}
+ if(j===2){if(q.busy)return;Sound.fx('bell',[7,12,16][i]);if(i!==q.seq[step][sel.length]){Sound.fx('bad');q.sel=[];q.errors++;q.msg='เริ่มลำดับนี้ใหม่ หรือแตะฟังอีกครั้ง';return render()}sel.push(i);if(sel.length===q.seq[step].length){if(++q.step===2)return win();return melody()}return render()}
  if(j===3){if(i<4){q.pair=i;return success('เลือกกรมสำหรับ “'+letters[i]+'”')}if(q.pair<0){q.msg='เลือกสารทางซ้ายก่อน';return render()}if(q.pair!==i-4)return fail(depts[i-4]+' ดูแลเรื่อง'+letters[i-4]+' ลองอีกครั้ง');sel.push(q.pair);q.pair=-1;if(sel.length===4)return win();return success('ส่งถึงกรม'+depts[i-4]+' แล้ว')}
  if([4,7,10,12,13,14].includes(j)){
  if(j===14&&step)return q.rates[i-20]===q.answer?win():fail('นำจำนวนต้นที่รอดคูณ 5 เพื่อคิดเป็นเปอร์เซ็นต์')
@@ -187,7 +187,7 @@ function check(){
 function story(j){mode='story';start(j,Math.floor(Math.random()*4294967296))}
 function handle(a){
  if(!a.startsWith('arc:'))return false
- a=a.slice(4);note(10,.09,.025)
+ a=a.slice(4);Sound.game(x?.j,a)
  if(a==='open'||a==='menu'||a==='duel'||a==='solo'){mode=a==='duel'?'duel':'solo';lobby()}
  else if(a==='pets')pets()
  else if(a==='wings'){let p=bag();if(p.pet>=0&&!p.wings[p.pet]&&p.stars>=5){p.stars-=5;p.wings[p.pet]=true;writeAuto();chime()}pets()}

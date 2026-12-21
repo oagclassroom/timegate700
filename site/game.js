@@ -43,9 +43,7 @@ let saveKey='saoPixel700_v1',s=base(),has=false,voice=false,ac,fontsize=prefs.fo
 try{let z=validState(JSON.parse(localStorage.getItem(saveKey)));if(z){s=z;hero=s.xy.slice();has=true}}catch{}
 function save(){writeAuto()}
 const D=$('#modal'),R=$('#root'),button=(a,t,c='',off=false)=>'<button data-a="'+a+'" class="'+c+'" '+(off?'disabled':'')+'>'+t+'</button>',gold=(a,t)=>button(a,t,'gold'),close=()=>button('close','ปิด ×','square x'),box=t=>'<div class="box">'+t+'</div>',grid=t=>'<div class="grid">'+t+'</div>',row=t=>'<div class="row mid wrap">'+t+'</div>',art=(i,c='art')=>'<canvas class="'+c+'" width="24" height="28" data-sprite="'+i+'"></canvas>'
-function note(n,d=.19,vol=.045,type='triangle',delay=0){if(!voice||!ac)return;let o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime+delay;o.type=type;o.frequency.value=220*2**(n/12);o.connect(a).connect(ac.destination);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(vol*[.34,1,1.7][prefs.volume],t+.014);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}
-function chime(){requestAnimationFrame(burst);[7,12,16,19,24].forEach((n,i)=>note(n,.48,.068,'triangle',i*.095))}
-setInterval(()=>{if(!voice||!prefs.music||document.hidden||Festival.busy()||D.querySelector('video'))return;let k=step++%16,r=[0,5,7,2,0][s.era];note(r+[12,16,19,21,24,19,16,14,12,9,7,9,14,16,9,7][k],.55,.028);if(k%4==0)note(r+[-12,-7,-9,-5][k/4],1.2,.044)},340)
+function chime(){requestAnimationFrame(burst);Sound.fx('win')}
 function paint(){
  document.querySelectorAll('[data-sprite]').forEach(el=>{
  let id=+el.dataset.sprite
@@ -127,7 +125,7 @@ if(Bridge.handle(a))return
 if(Festival.handle(a))return
 if(a==='badges')return trophies()
 if(profileAction(a))return
-note(9,.088,.022)
+Sound.fx(a==='line'||a==='backline'||a==='book'?'paper':'click')
 if(a=='font'){fontsize=(fontsize+1)%3;prefs.font=fontsize;storePrefs();document.documentElement.style.fontSize=[16,18,21][fontsize]+'px';b.innerHTML='ก<span class="tiny">'+['−','•','+'][fontsize]+'</span>';labels();requestAnimationFrame(land);return}
 if(a=='start'){D.close();if(s.end){s.era=4;return end()}return world()}
 if(a=='new')return popup('<h2>เริ่มการเดินทางใหม่?</h2><p>เซฟอัตโนมัติจะถูกแทนที่เมื่อยืนยัน ช่องบันทึกเองและไฟล์ที่ส่งออกจะยังอยู่ครบ</p>'+row(button('close','ยกเลิก')+button('saves','บันทึกก่อน')+gold('reset','ยืนยันเริ่มใหม่')))

@@ -1,4 +1,4 @@
-const prefKey='timeGatePrefs2',slotKey='timeGateSlot2-',defaults={font:1,speed:1,autoTalk:true,music:true,volume:1,quiet:false}
+const prefKey='timeGatePrefs2',slotKey='timeGateSlot2-',defaults={font:1,speed:1,autoTalk:true,music:true,bgm:82,sfx:90,sound:null,quiet:false}
 let prefs={...defaults},pending=null,storageOK=true
 try{Object.assign(prefs,JSON.parse(localStorage.getItem(prefKey)||'{}'))}catch{}
 function storePrefs(){
@@ -10,17 +10,26 @@ storePrefs()
 function choice(k,title,opts,selected){
  return '<div class="lineOption"><b>'+title+'</b><div class="row">'+opts.map((v,i)=>button('opt-'+k+'-'+i,v,i===selected?'on':'')).join('')+'</div></div>'
 }
+function slider(k,title){
+ return '<label class="mixRow">'+title+'<input aria-label="'+title+'" data-mix="'+k+'" type="range" min="0" max="100" step="1" value="'+prefs[k]+'"><output>'+prefs[k]+'%</output></label>'
+}
+document.addEventListener('input',e=>{
+ const k=e.target.dataset.mix
+ if(!['bgm','sfx'].includes(k))return
+ prefs[k]=Number(e.target.value);e.target.nextElementSibling.textContent=prefs[k]+'%'
+ if(k==='bgm'&&prefs.bgm>0&&!prefs.music){prefs.music=true;for(const b of D.querySelectorAll('[data-a^="opt-music-"]'))b.classList.toggle('on',b.dataset.a.endsWith('1'))}
+ if(!voice&&prefs[k]>0){Sound.enable(true);for(const b of D.querySelectorAll('[data-a^="opt-audio-"]'))b.classList.toggle('on',b.dataset.a.endsWith('1')&&voice)}
+ Sound.mix();storePrefs()
+})
+document.addEventListener('change',e=>{if(e.target.dataset.mix==='sfx')Sound.fx('good')})
 function options(){
  popup('<div class="between"><h2>ตั้งค่า</h2>'+close()+'</div>'+
- choice('audio','เสียงเกม',['ปิด','เปิด'],+voice)+choice('volume','ระดับเสียง',['เบา','กลาง','ดัง'],prefs.volume)+
- choice('music','ดนตรีประกอบ',['ปิด','เปิด'],+prefs.music)+choice('font','ขนาดข้อความ',['เล็ก','กลาง','ใหญ่'],prefs.font)+
+ choice('audio','เสียงเกม',['ปิด','เปิด'],+voice)+slider('bgm','เพลงประกอบ')+slider('sfx','เอฟเฟกต์')+row(button('testSound','♫ ทดลองเสียง')+button('resetSound','คืนค่าเสียง'))+
+ choice('music','เล่นเพลง',['ปิด','เปิด'],+prefs.music)+choice('font','ขนาดข้อความ',['เล็ก','กลาง','ใหญ่'],prefs.font)+
  choice('speed','ความเร็วเดิน',['ช้า','ปกติ','เร็ว'],prefs.speed)+choice('autoTalk','เดินชนเพื่อคุย',['ปิด','เปิด'],+prefs.autoTalk)+choice('quiet','ลดการเคลื่อนไหว',['ปิด','เปิด'],+prefs.quiet)+
  row(button('help','วิธีเล่น')+gold('close','เรียบร้อย')),'options')
 }
-function toggleSound(){
- try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume();voice=!voice;let b=$('[data-a=sound]');if(b)b.innerHTML=icon(voice?'on':'off');labels();note(12)}
- catch{voice=false}
-}
+function toggleSound(){Sound.enable(!voice);Sound.fx('tap')}
 function validState(src){
  const okList=(a,max)=>Array.isArray(a)&&a.length<=max&&new Set(a).size===a.length&&a.every(i=>Number.isInteger(i)&&i>=0&&i<max)
  if(!src||!Number.isInteger(src.era)||src.era<0||src.era>4||!okList(src.done,15)||!okList(src.seen,5)||!okList(src.loot,5)||typeof src.end!=='boolean')return null
@@ -75,11 +84,15 @@ function confirmRead(z){
 }
 function profileAction(a){
  if(a==='options')options()
- else if(a.startsWith('opt-')){
+ else if(a==='testSound'||a==='resetSound'){
+ if(a==='resetSound')Object.assign(prefs,{bgm:82,sfx:90,music:true})
+ Sound.enable(true);Sound.mix();Sound.fx('win');options()
+ }else if(a.startsWith('opt-')){
  let [,k,raw]=a.split('-'),i=Number(raw)
  if(k==='audio'){if(voice!==!!i)toggleSound()}
  else prefs[k]=typeof defaults[k]==='boolean'?!!i:i
- fontsize=prefs.font;storePrefs();options()
+ if(k==='music'&&i){if(!prefs.bgm)prefs.bgm=82;Sound.enable(true)}
+ Sound.mix();fontsize=prefs.font;storePrefs();options()
  }else if(a==='saves'){if(inWorld)writeAuto();saves()}
  else if(a==='importFile')$('#filePick').click()
  else if(a==='exportFile'){

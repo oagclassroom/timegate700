@@ -48,20 +48,18 @@ function album(){
  show('<h2>โรงภาพยนตร์กาลเวลา</h2><p>ดูหนังสั้นแล้วเล่นเกมเรียงสมบัติได้ทุกช่วง</p>'+rep(4,i=>btn('film'+i,art(20+i,'pix')+'<span>'+eras[i]+' → '+eras[i+1]+'</span>','filmLink'))+button('arc:menu','กลับลานประลอง'))
 }
 function film(i,real){
- stop();n=i;story=real;let key=gen
+ stop();n=i;story=real;let key=gen;D.dataset.song=i;Sound.pause(false);Sound.fx('gate')
  if(real&&(prefs.quiet||matchMedia('(prefers-reduced-motion: reduce)').matches))return puzzle()
  show('<small>✦ '+eras[n]+' → '+eras[n+1]+' ✦</small><h2>'+captions[n]+'</h2><video playsinline muted aria-label="น้องอินและคุณตาเดินข้ามประตูเวลา"></video><progress value="0" max="8"></progress>'+row(btn('play','หยุดชั่วคราว')+go('skip','ข้ามวิดีโอ ▶')),'movie')
  let video=D.querySelector('video'),bar=D.querySelector('progress'),pause=D.querySelector('[data-a="trip:play"]'),canvas,draw,prev=-1,at=0,last=performance.now(),paused=false,fallback=false
  function backup(){if(key!==gen||fallback)return;fallback=true;video.pause();canvas=document.createElement('canvas');canvas.width=384;canvas.height=216;video.replaceWith(canvas);draw=makeFilm(n)}
  video.onended=()=>{if(key===gen)puzzle()};video.onerror=backup;video.muted=true;video.src=clips[n];video.play().catch(backup)
- pause.onclick=()=>{paused=!paused;pause.textContent=paused?'เล่นต่อ':'หยุดชั่วคราว';if(!fallback){if(paused)video.pause();else video.play().catch(backup)}}
+ pause.onclick=()=>{paused=!paused;Sound.pause(paused);pause.textContent=paused?'เล่นต่อ':'หยุดชั่วคราว';if(!fallback){if(paused)video.pause();else video.play().catch(backup)}}
  function frame(ms){
  if(key!==gen||!D.open)return
  if(fallback){if(!paused)at+=Math.min(.1,(ms-last)/1000);if(at>=8)return puzzle();canvas.getContext('2d').drawImage(draw(Math.floor(at*16)),0,0)}
  else at=video.currentTime
  last=ms;bar.value=at
- let k=Math.floor(at*4)
- if(prev!==k&&!paused&&prefs.music){note([0,7,12,14,16,12,19,16,7,12,14,19,21,19,14,12][k%16]+n,.19,.023,'square');if(k%2===0)note(-12+[0,5,7,0][Math.floor(k/8)%4],.34,.044);prev=k}
  requestAnimationFrame(frame)
  }
  requestAnimationFrame(frame)
@@ -95,15 +93,15 @@ function paintBoard(msg,hl=[],cl='lit'){
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,prefs.quiet?0:ms))
 async function tap(i){
  if(busy)return
- note(8,.09)
+ Sound.fx('tap')
  if(pick===i){pick=-1;return paintBoard('เลือกคู่ใหม่ได้เลย')}
  if(pick<0||Math.abs(i%5-pick%5)+Math.abs(Math.floor(i/5)-Math.floor(pick/5))!==1){pick=i;return paintBoard('เลือกช่องติดกันด้านบน ล่าง ซ้าย หรือขวา')}
  let a=pick,key=gen;pick=-1;busy=true;swap(a,i);paintBoard('กำลังสลับ…',[a,i]);await wait(170);if(key!==gen)return
  let list=hits()
- if(!list.length){swap(a,i);busy=false;return paintBoard('ยังเรียงไม่ครบ 3 ชิ้น ลองคู่อื่นได้เลย')}
+ if(!list.length){Sound.fx('bad');swap(a,i);busy=false;return paintBoard('ยังเรียงไม่ครบ 3 ชิ้น ลองคู่อื่นได้เลย')}
  moves++;combo=0
  while(list.length){
- points+=list.length;combo++;note(12+combo*2,.26);paintBoard((combo>1?'คอมโบ ×'+combo+'　':'')+'เก็บได้ '+list.length+' ชิ้น!',list,'popTile')
+ points+=list.length;combo++;Sound.fx('combo',combo);paintBoard((combo>1?'คอมโบ ×'+combo+'　':'')+'เก็บได้ '+list.length+' ชิ้น!',list,'popTile')
  await wait(400);if(gen!==key)return
  for(let col=0;col<5;col++){
  let stack=[];for(let k=col;k<25;k+=5)if(!list.includes(k))stack.push(board[k])
@@ -122,7 +120,7 @@ function machine(){
  const box=(x,y,a,b,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),a,b)},disc=(x,y,r,col)=>{for(let j=-r;j<=r;j++){let q=Math.round(Math.sqrt(r*r-j*j));box(x-q,y+j,2*q+1,1,col)}}
  function ball(x,y,r,col){disc(x,y,r,k);disc(x,y,r-1,'#e0ebff');disc(x,y-2,r-3,col);box(x-r+1,y+1,2*r-1,2,k);box(x-r*.55,y-r*.65,4,3,w)}
  let spin=0
- $('#caps').nextElementSibling.nextElementSibling.onclick=e=>{spin=performance.now();e.currentTarget.disabled=true;for(let i=0;i<5;i++)note(8+i*3,.12,.04,'triangle',i*.11)}
+ $('#caps').nextElementSibling.nextElementSibling.onclick=e=>{spin=performance.now();e.currentTarget.disabled=true;Sound.fx('spin')}
  function draw(t){
  if(gen!==key||!D.open)return
  let u=spin?Math.max(0,t-spin):0
