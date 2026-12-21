@@ -3,7 +3,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import re
 
-mime = {'.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8',
+mime = {'.webp':'image/webp','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8',
         '.html':'text/html; charset=utf-8','.webmanifest':'application/manifest+json',
         '.ttf':'font/ttf','.svg':'image/svg+xml','.webm':'video/webm','.txt':'text/plain'}
 root = Path('/app/site')

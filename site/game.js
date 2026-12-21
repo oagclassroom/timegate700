@@ -66,7 +66,7 @@ function home(){
  D.close();inWorld=false;release()
  let gear=svg(path('M9 2H15L16 5L19 4L22 9L20 12L22 15L19 20L16 19L15 22H9L8 19L5 20L2 15L4 12L2 9L5 4L8 5ZM16 12A4 4 0 1 0 8 12A4 4 0 0 0 16 12','currentColor','fill-rule="evenodd"'))
  let folder=svg(path('M2 5H9L11 7H22V19H2ZM2 10H22','none','stroke="currentColor" stroke-width="2"'))
- R.innerHTML='<canvas id="poster" aria-hidden="true"></canvas><div id="settings">'+button('sound',icon(voice?'on':'off'),'square')+'</div><section id="menu"><div id="titleStack"><h1 aria-label="จิตวิญญาณคนตรวจเงินแผ่นดิน ประตูแห่งกาลเวลา 700 ปี"><canvas id="titleArt" width="360" height="174"></canvas></h1><div id="mainActions">'+gold(journey?'new':'start',icon('play')+'เริ่มต้น')+button('options',gear+'ตั้งค่า')+button('saves',folder+'โหลดเกม')+button('arc:open','✦ ลานประลอง • เล่นซ้ำ / ดวลกัน','festivalOpen')+'</div><div class="links">'+(journey?button('start','▶ เล่นต่อ • '+eras[s.era]):button('help',icon('book')+'วิธีเล่น'))+button('credits','ที่มาของเรื่อง')+'</div></div></section><div id="sign">'+(journey?'เลเวล '+level()+'　•　'+xp()+' XP　•　'+s.done.length+'/15 ภารกิจ':'5 ยุคสมัย　✦　15 ภารกิจ　✦　5 สมบัติกาลเวลา')+'</div>'
+ R.innerHTML='<canvas id="poster" aria-hidden="true"></canvas><div id="settings">'+button('sound',icon(voice?'on':'off'),'square')+'</div><section id="menu"><div id="titleStack"><h1 aria-label="จิตวิญญาณคนตรวจเงินแผ่นดิน ประตูแห่งกาลเวลา 700 ปี"><canvas id="titleArt" width="360" height="174"></canvas></h1><div id="mainActions">'+gold(journey?'new':'start',icon('play')+'เริ่มต้น')+button('options',gear+'ตั้งค่า')+button('saves',folder+'โหลดเกม')+button('arc:open','✦ ลานประลอง','festivalOpen')+button('comic',icon('book')+'อ่านการ์ตูน','comicOpen')+'</div><div class="links">'+(journey?button('start','▶ เล่นต่อ • '+eras[s.era]):button('help',icon('book')+'วิธีเล่น'))+button('credits','ที่มาของเรื่อง')+'</div></div></section><div id="sign">'+(journey?'เลเวล '+level()+'　•　'+xp()+' XP　•　'+s.done.length+'/15 ภารกิจ':'5 ยุคสมัย　✦　15 ภารกิจ　✦　5 สมบัติกาลเวลา')+'</div>'
  labels();land();drawTitle()
 }
 function labels(){for(let [a,t] of [['font','ขนาดตัวอักษร '+['เล็ก','กลาง','ใหญ่'][fontsize]],['sound',voice?'ปิดเสียง':'เปิดเสียง'],['book','สมุดตรวจกาลเวลา']]){let b=$('[data-a="'+a+'"]');if(b){b.title=t;b.setAttribute('aria-label',t)}}}
@@ -91,7 +91,7 @@ let previousLines=[];function talk(lines,fn){previousLines=[];queue=lines.slice(
 function nextLine(){if(!queue.length){D.close();after();return}let [id,t]=queue.shift();previousLines.push([id,t]);popup('<div class="row">'+art(id,'face')+'<div><small>บทที่ '+(s.era+1)+'　◆　'+eras[s.era]+'</small><h2>'+(id===0?'น้องอิน':id===1?'คุณตาคำนึง':missions[id-2][0])+'</h2><p>'+t+'</p></div></div><div class="between">'+(previousLines.length>1?button('backline','◀ ย้อนอ่าน','tiny'):'<small>◆ '+titles[s.era]+'</small>')+gold('line',queue.length?'ถัดไป ▶':'ไปกันเลย ▶')+'</div>','story')}
 let keys=new Set()
 function tick(t){
-requestAnimationFrame(tick);if(t-last<14)return;let dt=Math.min(.07,(t-last)*.001);last=t
+requestAnimationFrame(tick);if(Comic.active())return;if(t-last<14)return;let dt=Math.min(.07,(t-last)*.001);last=t
 Atelier.render($(inWorld?'#land':'#poster'),inWorld?s.era:-1,prefs.quiet?0:t)
 animateFaces(t)
 if(!inWorld)return
@@ -117,9 +117,10 @@ function gate(){let n=s.era;if(count(n)!=3)return;chime();popup('<div class="cen
 function end(){s.end=true;save();home();chime()
 popup('<div class="center"><em>✦ ครบ 15 ภารกิจ • '+xp()+' XP ✦</em><h2>ผู้พิทักษ์อนาคตของแผ่นดิน</h2>'+row(rep(5,i=>art(20+i,'slot')))+hud()+box('“ตาคะ หนูรู้แล้วว่าทำไมหน้าแรกถึงว่างอยู่ มันรอให้เราเขียนว่า เงินที่ใช้ไปทำให้ชีวิตคนดีขึ้นอย่างไร”<br><strong>— น้องอิน</strong>')+'<p class="cyan">“'+vows[s.vow??0]+'”</p><p>บันทึกลับ '+s.loot.length+'/5 • เลเวล '+level()+'</p>'+row(button('arc:open','ลานประลอง')+button('badges','เหรียญตรา')+gold('book','ตารางสรุป 700 ปี')+button('travel','ย้อนเวลาเก็บหีบ')+button('new','เล่นอีกครั้ง')+button('home','หน้าหลัก'))+'</div>','ending')}
 function revert(){Bridge.stop();Festival.stop();if((D.className==='book'||D.querySelector('.trophy'))&&s.end&&!inWorld)return end();D.close();if(inWorld)world()}
-D.oncancel=e=>{e.preventDefault();revert()}
+D.oncancel=e=>{e.preventDefault();if(Comic.active())Comic.close();else revert()}
 document.addEventListener('click',e=>{
 let b=e.target.closest('button');if(!b||b.disabled)return;let a=b.dataset.a
+if(Comic.handle(a))return
 if(a=='sound'){toggleSound();return}
 if(Bridge.handle(a))return
 if(Festival.handle(a))return
@@ -133,7 +134,7 @@ if(a=='reset'){s={...base(),festival:s.festival};hero=[.45,.84];resetMotion();sa
 if(a=='home'){if(inWorld)writeAuto();return home()}
 if(a=='help')return popup('<div class="between"><h2>คู่มือนักสำรวจ</h2>'+close()+'</div><p>เล่นเป็นน้องอิน แตะพื้นลานเพื่อเดิน หรือแตะคนที่มี ! เพื่อเดินไปคุยอัตโนมัติ ใช้ปุ่มเลือกภารกิจเพื่อไปหาคนที่ต้องการได้เช่นกัน</p>'+box('ทำให้ครบ 3 ภารกิจในแต่ละยุคเพื่อเปิดประตูเวลา เก็บหีบก่อนข้ามยุคเพื่อรับเรื่องลับและ XP พิเศษ')+'<p>ใช้ลูกศรหรือ WASD เดินเข้าหาตัวละครเพื่อพูดคุย หรือกด Space เพื่อเดินไปหาคนใกล้สุด แตะปุ่มเซฟด้านล่างเพื่อบันทึกและส่งออกไฟล์ กด ก เพื่อเปลี่ยนขนาดอักษร เปิดเสียงเพื่อฟังดนตรีและเสียงเกม</p><small>บันทึกเมื่อผ่านภารกิจในเบราว์เซอร์นี้ถ้าอนุญาตให้จัดเก็บข้อมูล การพักกลางมินิเกมจะเริ่มภารกิจนั้นใหม่</small>')
 if(a=='credits')return popup('<div class="between"><h2>ที่มาของเรื่อง</h2>'+close()+'</div><p>ดัดแปลงจากการ์ตูน “จิตวิญญาณของคนตรวจเงินแผ่นดินไทย” เล่มที่ 1 ทั้ง 5 ตอน โดย ดร.สุทธิ สุนทรานุรักษ์ ธันวาคม พ.ศ. 2569</p><p>ตัวละครสมทบ บทสนทนา ทำนอง ตัวเลข และเหตุการณ์ในภารกิจเป็นเรื่องสมมติเพื่อการเรียนรู้</p><small>ภาพฉาก ตัวละครพิกเซล และดนตรีสร้างด้วยโค้ด • Kanit & IBM Plex Sans Thai / SIL Open Font License</small>')
-if(a=='pause')return popup('<div class="between"><h2>พักการเดินทาง</h2>'+close()+'</div><p>'+eras[s.era]+' • '+titles[s.era]+'</p>'+hud()+grid(button('arc:open','ลานประลอง')+button('arc:pets','บ้านคู่หู')+button('badges','เหรียญตรา')+button('saves','บันทึก / โหลดเกม')+button('options','ตั้งค่า')+button('replay','อ่านเรื่องอีกครั้ง')+(document.fullscreenEnabled?button('screen','เต็มหน้าจอ'):'')+button('help','วิธีเล่น')+button('book','สมุดตรวจ')+button('home','หน้าหลัก')+gold('close','เล่นต่อ')))
+if(a=='pause')return popup('<div class="between"><h2>พักการเดินทาง</h2>'+close()+'</div><p>'+eras[s.era]+' • '+titles[s.era]+'</p>'+hud()+grid(button('comic','อ่านการ์ตูน')+button('arc:open','ลานประลอง')+button('arc:pets','บ้านคู่หู')+button('badges','เหรียญตรา')+button('saves','บันทึก / โหลดเกม')+button('options','ตั้งค่า')+button('replay','อ่านเรื่องอีกครั้ง')+(document.fullscreenEnabled?button('screen','เต็มหน้าจอ'):'')+button('help','วิธีเล่น')+button('book','สมุดตรวจ')+button('home','หน้าหลัก')+gold('close','เล่นต่อ')))
 if(a=='quests')return popup('<div class="between"><h2>เลือกภารกิจ</h2>'+close()+'</div>'+rep(3,i=>{let j=s.era*3+i;return '<p>'+button('go'+i,art(j+2)+missions[j][1]+(complete(j)?' ✓':''))+'</p>'})+(!s.loot.includes(s.era)?button('go3',art(25)+'ตามหาหีบลับ'):''))
 if(a.startsWith('go'))return approach(+a[2])
 if(a=='close'||a=='return')return revert()

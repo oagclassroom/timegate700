@@ -99,7 +99,7 @@ const Sound=(()=>{
    key=code;next=now+.024;index=0;bgm=gain(music,0)
   }
   if(silent)return
-  const amt=now<duck?.27:active&&D.classList.contains('story')?.58:1
+  const amt=active&&D.classList.contains('reader')?.23:now<duck?.27:active&&D.classList.contains('story')?.58:1
   if(bgm.level!==amt){bgm.level=amt;set(bgm,amt,.04)}
   if(next<now)next=now+.008
   const dt=30/tunes[id][1]
