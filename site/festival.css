@@ -1,0 +1,58 @@
+#mainActions .festivalOpen{grid-column:1/-1;background:linear-gradient(#20787c,#14505f);border-color:#72e6db;color:#ffedaf;min-height:43px;padding:5px}
+.festival{width:min(760px,96vw);padding:18px 24px;max-height:94svh;background:radial-gradient(ellipse at 50% -30%,#374975,#111936 69%);font-size:1rem}
+.festival button{min-width:40px;padding:8px 12px;line-height:1.38}
+.pix{width:46px;height:auto;display:inline-block;vertical-align:middle;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #06081b55);flex:none}
+.festival .pix{margin:auto 0}
+.festival button small,.pets small{display:block;font-weight:400;color:#dfebff}
+.flexArc,.pairArc,.stock,.villages,.evidence,.gamesList,.pets,.twoLists{display:flex;align-items:stretch;justify-content:center;gap:9px;margin:10px 0;flex-wrap:wrap}
+.flexArc{align-items:center}
+.pairArc,.twoLists,.gamesList,.pets,.stock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gamesList,.pets{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gamesList button,.pairArc button{justify-content:flex-start;text-align:left}
+.gamesList button{font-size:.93rem;padding:7px}
+.pets button,.village,.chord,.evidence>div,.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.pets button{font-size:.9rem}.pets .pix,.chord .pix{width:65px}
+.pets .locked .pix{filter:grayscale(1)}
+.pets .on .pix,.drop canvas,.ready>.center>.pix{animation:float 2s steps(8) infinite}
+.drop{flex-direction:row;background:linear-gradient(90deg,transparent,#35416b,transparent);gap:15px;margin:10px auto}.drop .pix,.ready>.center>.pix{width:92px}
+#vista{display:block;width:100%;margin:8px auto;border-radius:7px;outline:1px solid #ffc35c88;max-height:138px}
+#panelGame{text-align:center}
+#panelGame h3{font-size:1.09rem;line-height:1.45;color:#fff5d6}
+.status{color:#7bf9de;font-weight:600;margin:6px auto}
+.feed{color:#ffcf80;line-height:1.4}
+.stock{grid-template-columns:repeat(8,1fr);background:repeating-linear-gradient(#a15335 0 14px,#934832 14px 16px);padding:8px;border:3px solid #d39852;border-radius:8px;gap:3px}
+.festival .stock button,.festival .forestGrid button,.festival .seaGrid button{padding:0;min-width:0;position:relative;background:#24163740;box-shadow:none;border:1px solid #f6c98242}
+.festival button.marked{border-color:#a2ffce;background:#196860}
+.marked b{position:absolute;top:0;right:0;color:#0d2738;background:#a5ff8c;line-height:1.1;padding:1px 4px;border-radius:50%}
+.stock .pix,.seaGrid .pix,.forestGrid .pix{width:min(93%,53px)}
+.countBox,.evidence>div{border:1px solid #557092;border-radius:9px;background:#091333b8;padding:6px}
+.countBox .flexArc{margin:2px 0}.countBox b{min-width:1.5em}
+.chord.lit:disabled{background:#ffa83a;border-color:#fff9b8;filter:brightness(1.3);opacity:1;transform:translateY(-5px);box-shadow:0 0 24px #ffcf5e}
+.chord.lit .pix{transform:rotate(15deg)}
+.twoLists>div{display:grid;gap:6px}.twoLists button{padding:3px}.twoLists .pix{width:40px}
+.focusCard{border-color:#ffe493;background:#78436c}
+.balance{height:106px;position:relative;margin:0 auto 18px;width:235px;display:flex;justify-content:center;align-items:flex-end}
+.balance>div{position:absolute;width:100%;height:6px;top:36px;background:#ffca4d;border-radius:8px;transform-origin:center;box-shadow:0 3px #be723f}
+.balance span{position:absolute;display:flex;align-items:center;justify-content:center;width:75px;left:-16px;top:10px;background:#57354e;border:2px solid #ffd281;border-radius:5px 5px 22px 22px}
+.balance span+span{left:auto;right:-16px}
+.balance>.pix{width:86px}
+.evidence>div{flex:1}.villages>div{flex:1;text-align:center}.villages .village{width:100%;margin-bottom:6px}
+.seaGrid,.forestGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px;background:linear-gradient(#18aaac,#164e85);border:2px solid #ffcf89;border-radius:10px;max-width:430px;margin:10px auto}
+.forestGrid{background:linear-gradient(#609347,#264e39)}
+.festival .seaGrid button{background:#1689ab99;min-height:44px}.seaGrid .trail{background:#0a527b!important}.seaGrid button:disabled,.forestGrid button:disabled{opacity:1}
+.seaGrid .ship,.seaGrid .port{border:2px solid #ffde80!important;background:#21aaa7!important}
+.seaGrid .ship .pix{animation:boat 1.3s infinite}.j12 .pairArc{position:relative}
+.j12 .pairArc:after{content:'';pointer-events:none;position:absolute;left:0;width:100%;height:2px;background:#8ff9ff88;box-shadow:0 0 9px #32ecff;animation:sweep 4s infinite}
+@media(max-width:640px){
+.festival{padding:12px;font-size:.96rem}.festival .between small{font-size:.82rem}
+.gamesList,.pets{grid-template-columns:1fr 1fr}.gamesList button,.pairArc button,.twoLists button{flex-direction:column;text-align:center;justify-content:center;font-size:.92rem;gap:2px}
+.twoLists button{flex-direction:row}.twoLists .pix{width:30px}
+.festival button{padding:6px 8px}.stock{grid-template-columns:repeat(5,1fr);padding:4px}
+.evidence>div{font-size:.83rem}.villages .village{padding:5px 1px;font-size:.94rem}
+.pix{width:39px}.chord .pix{width:54px}
+.flexArc,.pairArc,.villages,.evidence{gap:5px}.pairArc button small{font-size:.82rem}
+#panelGame h3{font-size:1rem}.countBox{padding:4px 1px}.countBox button{min-width:34px}
+.balance{width:72%}.balance>div{max-width:220px}.balance span{width:65px}
+}
+@media(max-height:740px){#vista{max-height:84px;object-fit:cover}.festival{max-height:97svh}.seaGrid button .pix{max-width:42px}#menu #titleArt{max-height:37svh;object-fit:contain}}
+#livePoints{white-space:nowrap;color:#ffe692;font-size:.84rem;font-variant-numeric:tabular-nums}

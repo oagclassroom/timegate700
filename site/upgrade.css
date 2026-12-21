@@ -1,0 +1,53 @@
+@font-face{font-family:Plex;src:url("./fonts/5.ttf");font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url("./fonts/6.ttf");font-weight:600 900;font-display:swap}
+body{font-family:Plex,sans-serif;line-height:1.65}
+h1,h2,h3,header,.location,button,em,.npc span{font-family:Kanit,sans-serif}
+#menu{padding:38px 0 67px 2vw;align-items:flex-start;background:linear-gradient(90deg,#110d36a8,transparent 66%),linear-gradient(0deg,#080722c9,transparent 23%)}
+#titleStack{width:min(52vw,98svh);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+#menu h1{width:100%;margin:0;filter:drop-shadow(0 7px 14px #06021dbd);position:relative}
+#titleArt{display:block;width:100%;image-rendering:pixelated}
+#menu h1:before,#menu h1:after{position:absolute;content:'✦';font-size:.75em;color:white;text-shadow:0 0 12px #ffec84;top:27%;left:21%;animation:twinkle 2.5s ease infinite}
+#menu h1:after{top:53%;left:83%;animation-delay:-1s}
+@keyframes twinkle{0%,55%,100%{transform:scale(.1);opacity:0}75%{transform:scale(1.1);opacity:1}}
+#mainActions{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(365px,91%)}
+#mainActions button{border-radius:10px;min-height:50px;font-size:1rem;border-color:#f9d389;background:linear-gradient(#37406e,#181e43);box-shadow:inset 0 0 0 3px #17132f,0 4px #090d22;padding:8px}
+#mainActions .gold{grid-column:1/-1;width:100%;font-size:1.28rem;background:linear-gradient(#ffeaa4,#ffca59 51%,#ffb642 51%,#ff9941);border:2px solid #fff4b0;box-shadow:inset 0 -5px #cf6934,0 4px #572338,0 0 23px #fda02b59}
+#menu .links{display:flex;align-items:center;gap:15px;margin-top:4px}
+#menu .links button{background:#0a113099;border:0;box-shadow:none;font-size:.86rem;min-height:40px;padding:4px 10px}
+#menu .links button:hover{color:#ffdd78}
+#sign{width:min(52vw,98svh);left:2vw;text-align:center;font-size:.85rem}
+.loadBox,.options{max-width:605px}
+.saveCard{display:flex;align-items:center;gap:12px;background:#0a1634;border:1px solid #597598;padding:12px;margin:10px 0;border-radius:9px;flex-wrap:wrap}
+.saveCard>div{flex:1;min-width:132px}.saveCard b{color:var(--gold)}.saveCard .face{width:50px}
+.lineOption{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:14px 0}
+.lineOption .row{gap:5px}.lineOption button,.saveCard button{font-size:.91rem;padding:7px 13px}
+#filePick{display:none}.loadBox button{font-size:.96rem}
+#walk{z-index:0}.npc{will-change:left,top;transition:filter .2s}.npc:focus-visible{outline:2px solid #fff098}
+#world .map{touch-action:manipulation}#world .map .npc{min-width:54px}
+.npc .unit{filter:drop-shadow(0 2px 1px #23182977)}
+#quickSave{color:var(--gold);border:1px solid #e9c58494;min-height:44px}
+@media(max-width:700px){
+#menu{padding:40svh 6px 48px;justify-content:center;align-items:center;background:linear-gradient(0deg,#070c24 47%,transparent 64%)}
+#poster{height:46%;top:-1%}#titleStack{width:min(100%,460px);gap:7px}
+#menu h1{width:min(100%,54svh)}#mainActions{width:min(93%,342px);gap:10px}
+#mainActions .gold{min-width:0;max-width:none;font-size:1.14rem}
+#menu .links{margin:0}#sign{width:100%;left:0;font-size:.76rem;bottom:9px}
+#settings{top:10px}.lineOption button,.saveCard button{padding:7px 10px}
+.saveCard .face{display:none}.loadBox{padding:14px}.loadBox .saveCard{gap:6px}
+#quickSave{font-size:14px;padding:6px;min-width:42px}#quickSave span{display:none}
+}
+@media(max-height:600px) and (min-width:701px){#menu{padding:10px 0 25px 1vw}#menu h1{width:min(100%,85svh)}#titleStack{gap:4px}#sign{display:none}#mainActions button{min-height:40px;padding:5px;font-size:16px}#mainActions{gap:8px}#menu .links{margin:0}}
+.calm *{animation:none!important;transition:none!important}
+@media(max-width:420px){
+.loadBox .between h2{font-size:19px}
+.loadBox .between button,.options .between button{font-size:16px;white-space:nowrap}
+.loadBox .sub,.loadBox small{font-size:15px}
+.loadBox .saveCard>div{flex-basis:100%}
+.loadBox .saveCard button{flex:1}
+.loadBox .row button,.loadBox .saveCard button{font-size:16px}
+#menu .links button{font-size:14px}
+}
+.trophy{display:flex;align-items:center;gap:16px;padding:12px;border-bottom:1px solid #485877}
+.trophy.dim canvas{filter:saturate(0);opacity:.52}
+.trophy canvas{width:52px}
+.trophy small{display:block}
